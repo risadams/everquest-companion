@@ -37,8 +37,9 @@ export function TelemetryNotice({ onOpenDetails }: { onOpenDetails: () => void }
 
   useEffect(() => {
     let alive = true
-    void window.eq.getTelemetryPrefs().then((prefs) => {
-      if (alive) setShow(!prefs.noticeShown)
+    // A build with no endpoint compiled in collects nothing, so there is nothing to tell anyone.
+    void Promise.all([window.eq.getTelemetryPrefs(), window.eq.getTelemetryPayload()]).then(([prefs, payload]) => {
+      if (alive) setShow(payload.endpointConfigured && !prefs.noticeShown)
     })
     return () => {
       alive = false

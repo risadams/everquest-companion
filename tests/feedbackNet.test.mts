@@ -157,28 +157,16 @@ test('a malformed bucket or region can never produce a match', () => {
 // pinned literally — re-applying the root mints a new one, and a test that fails on a redeploy
 // teaches people to edit tests.
 
-test('the compiled endpoint is https on our own API, in our own region', () => {
-  assert.equal(feedbackEndpointConfigured(), true)
-  const u = new URL(net.FEEDBACK_API_URL)
-  assert.equal(u.protocol, 'https:')
-  assert.match(u.hostname, /^[a-z0-9]+\.execute-api\.us-east-1\.amazonaws\.com$/)
-  assert.equal(u.pathname, '/v1/feedback')
-  assert.equal(u.username, '')
-  assert.equal(u.search, '')
-  assert.equal(net.FEEDBACK_S3_REGION, 'us-east-1')
-  assert.match(net.FEEDBACK_S3_BUCKET, /^eqcompanion-logs-[0-9a-f]+$/)
+test('THE DARK PIN: this fork compiles in no feedback endpoint and no upload bucket', () => {
+  assert.equal(feedbackEndpointConfigured(), false)
+  assert.equal(net.FEEDBACK_API_URL, '')
+  assert.equal(net.FEEDBACK_S3_BUCKET, '')
 })
 
-test('the BOUND allowedUploadUrl accepts our bucket and refuses every other host', () => {
-  const { virtualHost, pathHost } = uploadEndpoints(net.FEEDBACK_S3_BUCKET, net.FEEDBACK_S3_REGION)
-  assert.equal(allowedUploadUrl(`https://${virtualHost}/`), `https://${virtualHost}/`)
-  assert.equal(
-    allowedUploadUrl(`https://${pathHost}/${net.FEEDBACK_S3_BUCKET}`),
-    `https://${pathHost}/${net.FEEDBACK_S3_BUCKET}`
-  )
-  // The suffix attack, against the REAL name this build ships with.
-  assert.equal(allowedUploadUrl(`https://${virtualHost}.evil.com/`), null)
-  assert.equal(allowedUploadUrl('https://eqcompanion-logs-9f3a2c17.s3.us-east-1.amazonaws.com/'), null)
+test('the BOUND allowedUploadUrl has no bucket to match, so it refuses every host', () => {
+  const { virtualHost, pathHost } = uploadEndpoints(BUCKET, net.FEEDBACK_S3_REGION)
+  assert.equal(allowedUploadUrl(`https://${virtualHost}/`), null)
+  assert.equal(allowedUploadUrl(`https://${pathHost}/${BUCKET}`), null)
   assert.equal(allowedUploadUrl('http://127.0.0.1:8477/devstack/upload/x'), null)
 })
 
@@ -326,7 +314,7 @@ test('IN A REAL PROCESS: setting EQ_FEEDBACK_URL changes nothing when the gate i
 //      a later refactor drops the call the way the first wave did.
 
 test('queueFlushEnabled: the drain runs only with an endpoint, and never under EQ_E2E', () => {
-  const url = 'https://pcy0z3xjp9.execute-api.us-east-1.amazonaws.com/v1/feedback'
+  const url = 'https://example.invalid/v1/feedback'
   assert.equal(net.queueFlushEnabled(false, url), true)
   // A DARK build (§6.2: the constant ships empty until the stack is deployed) has nowhere to
   // send, so it must not spin timers that could only ever no-op.

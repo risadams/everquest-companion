@@ -4,16 +4,16 @@ EQ Legends Companion is a desktop app that reads your EverQuest log file and sho
 you what happened. This document is an honest description of what it touches, what
 it does not, and how you can verify that the copy you installed is the one we built.
 
+**This fork sends nothing.** No analytics endpoint and no bug-report endpoint is compiled into this
+build, so usage counts and feedback uploads cannot leave your machine; the sections below about those
+features describe the upstream project and stay for reference. The auto-updater reads releases from
+[this repository](https://github.com/risadams/everquest-companion/releases).
+
 ## Reporting a vulnerability
 
-Email **[jmoyers+eqc@gmail.com](mailto:jmoyers+eqc@gmail.com)** — that inbox reaches the
-person who maintains this project directly and privately, so a vulnerability can be confirmed
-and fixed before anything is public. Put enough to reproduce it in the mail; don't file it in
-a public issue.
-
-If you'd rather use GitHub, [private security advisories](https://github.com/jmoyers/everquest-companion/security/advisories/new)
-are an optional second channel when they're available on the repo — but the email above is the
-one that's always open, so prefer it if you're unsure.
+Use [private security advisories](https://github.com/risadams/everquest-companion/security/advisories/new)
+on this repository, so a vulnerability can be confirmed and fixed before anything is public. Put enough
+to reproduce it; don't file it in a public issue.
 
 This is a small hobby project maintained by one person. There is no bounty and no
 guaranteed response time, but reports are taken seriously and credited unless you
@@ -145,7 +145,7 @@ stack is in this repo under [`infra/`](infra/), including the exact list of colu
 gets copied.
 
 **Asking us to delete it.** Preferences shows your anonymous id; quote it in a
-[GitHub issue](https://github.com/jmoyers/everquest-companion/issues) and the install
+[GitHub issue](https://github.com/risadams/everquest-companion/issues) and the install
 row goes. The daily counters it contributed to stay, because they are sums with no id
 in them — there is no way to attribute them and no way to unpick one id's share, in
 either direction. Pressing *Use a new id* in Preferences does the same thing from your
@@ -171,8 +171,7 @@ and the whole stack is in this repo under [`infra/`](infra/).
 
 **Asking us to delete something.** The dialog shows a **report id** after a successful
 send — keep it. Quote that id in a
-[GitHub issue](https://github.com/jmoyers/everquest-companion/issues) (or, if you'd rather it
-not be public, email [jmoyers+eqc@gmail.com](mailto:jmoyers+eqc@gmail.com)) and say what you
+[GitHub issue](https://github.com/risadams/everquest-companion/issues) and say what you
 want removed. Deleting a slice
 deletes the object outright and stamps the row so we can tell it was done. The
 description itself stays unless you ask for the whole report to go, in which case the

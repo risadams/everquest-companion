@@ -30,12 +30,11 @@
 import type { TelemetryBatch, TelemetryPrefs } from '../../shared/telemetry'
 
 /**
- * The ingest API as COMPILED IN — the `/v1/telemetry` route of the same API the feedback stack
- * uses (docs/plans/usage-analytics.md T5), in our own AWS account.
- *
- * This is the only value any build can ever use. It is a constant, not a setting.
+ * The ingest API as COMPILED IN. EMPTY in this fork: nothing is ever sent. A value here is the only
+ * way any build can transmit, so lighting it again is a deliberate edit to this line and to THE PIN
+ * in tests/telemetryNet.test.mts.
  */
-export const TELEMETRY_API_URL = 'https://pcy0z3xjp9.execute-api.us-east-1.amazonaws.com/v1/telemetry'
+export const TELEMETRY_API_URL = ''
 
 /** JSON POST budget. A batch is counters, not a log slice — feedback's submit budget is plenty. */
 export const TELEMETRY_TIMEOUT_MS = 15_000
@@ -114,6 +113,8 @@ export async function postTelemetryBatch(
   batch: TelemetryBatch,
   timeoutMs = TELEMETRY_TIMEOUT_MS
 ): Promise<TelemetryAttempt> {
+  // A fork with no endpoint compiled in has nowhere to send: refuse here too, not only at the gates.
+  if (TELEMETRY_API_URL === '') return { status: 0 }
   try {
     const res = await fetch(TELEMETRY_API_URL, {
       method: 'POST',

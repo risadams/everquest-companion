@@ -4,18 +4,14 @@
      Rendered from src/shared/telemetry.ts by `npm run gen:telemetry-doc`.
      tests/telemetryDoc.test.mts fails if this file and the schema disagree. -->
 
-EQ Legends Companion can send anonymous usage counts so the person building it can see
-which parts are used and which parts break. It is **on by default**, you are asked about
-it the first time you run the app, and you can turn it off at any time in
-**Preferences → Usage analytics** — where you can also read the exact events waiting to be
-sent, as JSON.
-
-**This build does send.** The counts on this page go to one address, run by the person who
-builds this app, in an account used for nothing else — the address is compiled in, and
-nothing in your settings, in the app, or on disk can point it somewhere else. Nothing is
-sent before the notice on your first run has appeared, and turning this off deletes
-everything waiting to be sent **and** your anonymous id, straight away. Preferences shows
-you the last batch that actually left, in full.
+EQ Legends Companion carries the machinery to count anonymous usage, but **this build
+sends nothing**: no analytics address is compiled into it, nothing in your settings, in the
+app, or on disk can add one, and there is no code path that transmits without one. This page
+describes what the schema could hold if a build ever did send, so that you can read it first.
+The counts are still tallied on your machine and you can read them, as JSON, in
+**Preferences → Usage analytics**; turning collection off there deletes everything held **and**
+your anonymous id, straight away. A build that did send would show nothing before its first-run
+notice had appeared.
 
 ## What can never be collected
 

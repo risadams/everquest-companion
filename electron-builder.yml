@@ -161,7 +161,7 @@ npmRebuild: false
 # latest*.yml from the same owner/repo. `channel` is per-release (main vs latest).
 publish:
   provider: github
-  owner: jmoyers
+  owner: risadams
   repo: everquest-companion
 
 win:

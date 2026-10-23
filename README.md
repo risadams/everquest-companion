@@ -33,7 +33,7 @@ Everything is per-character; switch characters and the app re-reads that log.
 checks and stops with a message rather than leaving you an app that won't start.
 
 1. Download `everquest-companion-Setup-<version>.exe` from the
-   [**Releases**](https://github.com/jmoyers/everquest-companion/releases) page.
+   [**Releases**](https://github.com/risadams/everquest-companion/releases) page.
 2. Run it. It's a one-click, per-user install (like Discord) — no admin prompt, no
    wizard. It adds a Start-menu and desktop shortcut.
 3. In EverQuest, type `/log on`.
@@ -84,6 +84,10 @@ apply now, or it installs the next time you quit.
 
 ## Feedback
 
+> **This fork sends nothing.** No feedback endpoint and no analytics endpoint is compiled into
+> this build, so the in-app feedback dialog cannot submit and no usage counts leave your machine.
+> The text below describes the upstream project. File issues on this repository instead.
+
 **Send feedback** in the nav drawer (also in **Settings → Feedback**) opens a dialog with
 two choices — **Feature request** or **Bug report** — and one box to type in. That box is
 the only thing you fill out; there's no title field and no contact field to fill in.
@@ -117,7 +121,7 @@ first rather than trusting a preview. Nothing is uploaded until you press Send.
 way we'll have to reach you, and leaving it out is a perfectly normal way to file.
 
 After a successful send you get a **report id**. It's worth keeping: quote it in a
-[GitHub issue](https://github.com/jmoyers/everquest-companion/issues) and we can delete
+[GitHub issue](https://github.com/risadams/everquest-companion/issues) and we can delete
 that report's log slice and any contact details you included. See
 [`SECURITY.md`](SECURITY.md) for how long each piece is kept.
 
