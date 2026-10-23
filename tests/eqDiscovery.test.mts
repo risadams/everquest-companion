@@ -533,3 +533,17 @@ test('launch: a saved log that is gone, or no saved log, is never honoured', () 
     assert.equal(savedLogHonoured('', NEW_LOGS, chosen, yes), false)
   }
 })
+
+test('discoverEqRoot: an explicit env override outranks a registry install that names Legends', () => {
+  // The harness (EQ_INSTALL_DIR) and any user pointing the app at a copy must win over the real
+  // install the registry reports; legendsFirst reorders only the registry tier.
+  const env = String.raw`T:\staging\install`
+  const real = String.raw`D:\EverQuest Legends`
+  const hit = discoverEqRoot({
+    hasLogs: () => true,
+    explicitCandidates: () => [env],
+    extraCandidates: () => [real],
+    fixedDrives: () => []
+  })
+  assert.equal(hit, env)
+})
