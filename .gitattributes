@@ -26,3 +26,7 @@ src/main/data/guideHistory/** text eol=lf
 # The engine's state-journal fixture (2026-12-05): each journal line carries a fingerprint of its own
 # bytes, and the files are byte-for-byte what the engine writes, so no line-ending conversion.
 tests/fixtures/engine-state-journal/** -text
+
+# The in-game /outputfile dumps are CRLF on disk and the tests assert it; do not depend on a
+# machine's core.autocrlf for that.
+tests/fixtures/*-Achievements.txt text eol=crlf
