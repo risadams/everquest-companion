@@ -25,6 +25,7 @@ import { useAppRouting, usePrefsRouting, type AppRouting, type PrefsRouting } fr
 // The mouse's Back button (JOS-201): the app-level answer, behind whatever drill is on screen.
 import { useBackFallback } from './appBack'
 import PoskyView from './features/posky/PoskyView'
+import GuidesView from './features/guides/GuidesView'
 import LootView from './features/loot/LootView'
 import LevelingView from './features/leveling/LevelingView'
 import PlannerView from './features/planner/PlannerView'
@@ -254,6 +255,7 @@ function ViewContent({
           onFocusConsumed={routing.clearQuestFocus}
         />
       )}
+      {view === 'guides' && <GuidesView key={viewKey} />}
       {view === 'overview' && (
         <OverviewView
           key={viewKey}

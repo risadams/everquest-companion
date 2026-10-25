@@ -163,6 +163,8 @@ export const ZONES: readonly ZoneEntry[] = [
   { short: 'soldungb', name: "Nagafen's Lair", era: 'classic' }, // brewall only
   { short: 'najena', name: 'Najena', era: 'classic' },
   { short: 'nektulos', name: 'Nektulos Forest', era: 'classic' },
+  // Stem verified as maps\nektropos.txt in the default pack; name and /who stem from eqlwiki's Nektropos_Castle.
+  { short: 'nektropos', name: 'Nektropos Castle', aliases: ['Nek Castle'], era: 'classic' },
   { short: 'neriakb', name: 'Neriak - Commons', era: 'classic' },
   { short: 'neriaka', name: 'Neriak - Foreign Quarter', era: 'classic' },
   // EQL-new; DEFAULT SET ONLY. No era: it is not a 1999-2000 expansion zone, it is content EQ
@@ -423,7 +425,7 @@ export const ZONES: readonly ZoneEntry[] = [
 //   - `EverQuest Legends Tutorial`: the one observed log zone with no stem. It is EQL-new content
 //     (NPCs Doug / Dougina / "a rambunctious pet"), NOT Gloomingdeep, so `tutorial` / `tutoriala` /
 //     `tutorialb` would all be a guess. Resolves to null -> the viewer's zone picker.
-//   - `aviak` (Aviak Village), `erudsxing2` (Marauder's Mire), `nektropos`, `cshome` (Sunset Home):
+//   - `aviak` (Aviak Village), `erudsxing2` (Marauder's Mire), `cshome` (Sunset Home):
 //     on eqlwiki's table but with NO file in either pack, so nothing to point at.
 //   - `oldkaesoraa`: in the default set, no long name in any source. EQL-new or a variant of Kaesora.
 //   - The Live-EQ revamp stems the classic rows deliberately shadow — `northro`/`southro`,

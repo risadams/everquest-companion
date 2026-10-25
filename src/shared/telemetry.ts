@@ -92,6 +92,7 @@ export const TELEMETRY_VIEWS = [
   'maps',
   'bosses',
   'posky',
+  'guides',
   'alerts',
   'leveling',
   'loot',
