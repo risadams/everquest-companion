@@ -3,7 +3,21 @@
 // Checked steps live in one renderer pref, `eq.guides.done`, a JSON array of `<guide>/<step>` keys.
 // The view unmounts on every tab switch, so the ticks must not live in component state alone.
 import { useCallback, useState, type JSX } from 'react'
-import { Box, Button, Checkbox, Chip, FormControlLabel, LinearProgress, Paper, Typography } from '@mui/material'
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Box,
+  Button,
+  Checkbox,
+  Chip,
+  FormControlLabel,
+  LinearProgress,
+  MenuItem,
+  TextField,
+  Typography
+} from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 import {
   ZONE_GUIDES,
   countDone,
@@ -15,6 +29,9 @@ import {
 } from '../../../../shared/zoneGuides'
 
 const DONE_KEY = 'eq.guides.done'
+const ZONE_KEY = 'eq.guides.zone'
+// A guide with this many sections or fewer opens fully expanded; a zone with dozens of quests does not.
+const EXPAND_ALL_MAX = 6
 
 function loadDone(): Set<string> {
   try {
@@ -81,24 +98,41 @@ function SectionPanel({
 }): JSX.Element {
   const finished = countDone(section.steps.map((s) => stepKey(guide, s)), done)
   return (
-    <Paper variant="outlined" sx={{ p: 1.5 }} data-testid={`guides-section-${section.id}`}>
-      <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', mb: 0.5 }}>
-        <Typography variant="subtitle2">{section.title}</Typography>
-        <Typography variant="caption" color="text.secondary">
-          {finished}/{section.steps.length}
-        </Typography>
-      </Box>
-      {section.steps.map((step) => (
-        <StepRow
-          key={step.id}
-          step={step}
-          checked={done.has(stepKey(guide, step))}
-          onToggle={() => {
-            onToggle(stepKey(guide, step))
-          }}
-        />
-      ))}
-    </Paper>
+    <Accordion
+      variant="outlined"
+      disableGutters
+      defaultExpanded={guide.sections.length <= EXPAND_ALL_MAX}
+      slotProps={{ transition: { unmountOnExit: true } }}
+      data-testid={`guides-section-${section.id}`}
+    >
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+        <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', width: '100%', pr: 1 }}>
+          <Box>
+            <Typography variant="subtitle2">{section.title}</Typography>
+            {section.note !== undefined && (
+              <Typography variant="caption" color="text.secondary">
+                {section.note}
+              </Typography>
+            )}
+          </Box>
+          <Typography variant="caption" color="text.secondary">
+            {finished}/{section.steps.length}
+          </Typography>
+        </Box>
+      </AccordionSummary>
+      <AccordionDetails>
+        {section.steps.map((step) => (
+          <StepRow
+            key={step.id}
+            step={step}
+            checked={done.has(stepKey(guide, step))}
+            onToggle={() => {
+              onToggle(stepKey(guide, step))
+            }}
+          />
+        ))}
+      </AccordionDetails>
+    </Accordion>
   )
 }
 
@@ -117,7 +151,7 @@ function GuideHeader({
     <Box>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5, flexWrap: 'wrap' }}>
         <Typography variant="h6">{guide.title}</Typography>
-        <Chip size="small" label={`Levels ${guide.levels}`} />
+        <Chip size="small" label={guide.levels} />
         <Box sx={{ flex: 1 }} />
         <Button size="small" onClick={onReset} disabled={finished === 0} data-testid="guides-reset">
           Reset
@@ -158,12 +192,47 @@ function GuideBody({ guide }: { guide: ZoneGuide }): JSX.Element {
   )
 }
 
+function loadZone(): string {
+  try {
+    const id = localStorage.getItem(ZONE_KEY)
+    if (id !== null && ZONE_GUIDES.some((g) => g.id === id)) return id
+  } catch {
+    // Falls back to the first guide.
+  }
+  return ZONE_GUIDES[0].id
+}
+
 export default function GuidesView(): JSX.Element {
+  const [zone, setZone] = useState<string>(loadZone)
+  const guide = ZONE_GUIDES.find((g) => g.id === zone) ?? ZONE_GUIDES[0]
+  const onZone = (id: string): void => {
+    setZone(id)
+    try {
+      localStorage.setItem(ZONE_KEY, id)
+    } catch {
+      // The pick just stops surviving a restart.
+    }
+  }
   return (
-    <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 3 }} data-testid="guides-view">
-      {ZONE_GUIDES.map((guide) => (
-        <GuideBody key={guide.id} guide={guide} />
-      ))}
+    <Box sx={{ p: 2, display: 'flex', flexDirection: 'column', gap: 2 }} data-testid="guides-view">
+      <TextField
+        select
+        size="small"
+        label="Zone"
+        value={guide.id}
+        onChange={(e) => {
+          onZone(e.target.value)
+        }}
+        sx={{ maxWidth: 360 }}
+        slotProps={{ htmlInput: { 'data-testid': 'guides-zone' } }}
+      >
+        {ZONE_GUIDES.map((g) => (
+          <MenuItem key={g.id} value={g.id}>
+            {g.title}
+          </MenuItem>
+        ))}
+      </TextField>
+      <GuideBody key={guide.id} guide={guide} />
     </Box>
   )
 }

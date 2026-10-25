@@ -5,7 +5,12 @@
 // and The_Betrayer, read 2026-10-25. The wiki marks the castle-entry walkthrough as temporary, so a
 // step is a claim about the game as the wiki describes it, not something this app verified.
 //
+// The rest of ZONE_GUIDES is generated from the wiki's quest Walkthrough sections by
+// scripts/gen-zone-guides.mts (zoneGuides.generated.json); a hand-written guide for a zone wins over it.
+//
 // Every string here is player-facing copy: normal dashes, never U+2014 or U+2013.
+
+import generated from './zoneGuides.generated.json'
 
 export interface GuideStep {
   /** Stable within its guide; keys the persisted checkbox. Never renumber a shipped id. */
@@ -20,6 +25,8 @@ export interface GuideStep {
 export interface GuideSection {
   id: string
   title: string
+  /** One line under the title: quest giver, level, classes, rewards. */
+  note?: string
   steps: GuideStep[]
 }
 
@@ -34,12 +41,12 @@ export interface ZoneGuide {
   sections: GuideSection[]
 }
 
-export const ZONE_GUIDES: readonly ZoneGuide[] = [
+const HAND_GUIDES: readonly ZoneGuide[] = [
   {
     id: 'nektropos',
     short: 'nektropos',
     title: 'Nektropos Castle',
-    levels: '45-60, Undead and Golem',
+    levels: 'Levels 45-60, Undead and Golem',
     summary: 'Get in, build the keys, then finish House Everling. Opens every door and every rare in the castle.',
     sections: [
       {
@@ -196,6 +203,12 @@ export const ZONE_GUIDES: readonly ZoneGuide[] = [
       }
     ]
   }
+]
+
+/** Hand-written guides first, then one generated guide per other zone. */
+export const ZONE_GUIDES: readonly ZoneGuide[] = [
+  ...HAND_GUIDES,
+  ...generated.guides.filter((g) => !HAND_GUIDES.some((h) => h.id === g.id))
 ]
 
 /** The persisted-tick key of one step: guide id and step id. */
