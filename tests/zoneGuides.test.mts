@@ -20,3 +20,9 @@ test('guide copy carries no em or en dash', () => {
 test('Nektropos Castle answers to Nek Castle', () => {
   assert.equal(zoneShortName('Nek Castle'), 'nektropos')
 })
+
+test('the neighbours of Nektropos Castle resolve to their maps', () => {
+  assert.equal(zoneShortName('Lake Nerius'), 'lakenerius')
+  assert.equal(zoneShortName('Nektropos Undercrofts'), 'nektrunder')
+  assert.equal(zoneShortName('The Nektropos Undercroft'), 'nektrunder')
+})

@@ -165,6 +165,10 @@ export const ZONES: readonly ZoneEntry[] = [
   { short: 'nektulos', name: 'Nektulos Forest', era: 'classic' },
   // Stem verified as maps\nektropos.txt in the default pack; name and /who stem from eqlwiki's Nektropos_Castle.
   { short: 'nektropos', name: 'Nektropos Castle', aliases: ['Nek Castle'], era: 'classic' },
+  // EQL-new, no era (zone ids 900 and 902 in the client's ZoneNames.txt, which spells them as below).
+  // Stems verified as maps\lakenerius.txt and maps\nektrunder.txt in the default pack.
+  { short: 'lakenerius', name: 'Lake Nerius' },
+  { short: 'nektrunder', name: 'Nektropos Undercrofts', aliases: ['The Nektropos Undercroft'] },
   { short: 'neriakb', name: 'Neriak - Commons', era: 'classic' },
   { short: 'neriaka', name: 'Neriak - Foreign Quarter', era: 'classic' },
   // EQL-new; DEFAULT SET ONLY. No era: it is not a 1999-2000 expansion zone, it is content EQ
