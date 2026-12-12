@@ -73,9 +73,6 @@ export interface DiscoveryProbes {
   now?: () => number
 }
 
-/** The character-log filename the game writes: `eqlog_<Char>_<server>.txt`. */
-const EQLOG_RE = /^eqlog_.+\.txt$/i
-
 /** A candidate path that names THIS game rather than one of its siblings. See `legendsFirst`. */
 const EQ_LEGENDS_PATH_RE = /everquest\s*legends/i
 
