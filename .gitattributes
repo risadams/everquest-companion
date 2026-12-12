@@ -30,3 +30,4 @@ tests/fixtures/engine-state-journal/** -text
 # The in-game /outputfile dumps are CRLF on disk and the tests assert it; do not depend on a
 # machine's core.autocrlf for that.
 tests/fixtures/*-Achievements.txt text eol=crlf
+tests/fixtures/*-Factions.txt text eol=crlf
